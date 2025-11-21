@@ -1,205 +1,306 @@
 import { useState } from "react";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/autoplay";
-import SwiperCore from "swiper";
-import { Autoplay } from "swiper/modules";
-import madcamp from "../../assets/medcamp.png";
-import volunteer from "../../assets/volunteer.png";
-import art from "../../assets/art.png";
-import BookNest from "../../assets/BookNest.jpg";
+import { motion } from "framer-motion";
+import { FaExternalLinkAlt, FaGithub, FaStar, FaCodeBranch } from "react-icons/fa";
 import { SiNextdotjs } from "react-icons/si";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { TbBrandSocketIo } from "react-icons/tb";
 import { FaDatabase, FaHtml5, FaCss3Alt, FaReact } from "react-icons/fa";
 import { IoLogoFirebase } from "react-icons/io5";
 
-SwiperCore.use([Autoplay]);
+// Project images (keep these imports if you actually have them in src/assets)
+import BookNest from "../../assets/BookNest.jpg";
+import madcamp from "../../assets/medcamp.png";
+import volunteer from "../../assets/volunteer.png";
+import art from "../../assets/art.png";
+import devToolkitThumb from "../../assets/devtoolkit.png";
 
-// Project Data Array
+// Use the uploaded owner avatar from the conversation (local path)
+const ownerAvatar =  "https://i.ibb.co.com/fFtZ4x7/IMG-20240913-WA0041.jpg";
+
+/* Projects data */
 const projects = [
   {
-    name: "BookNest || Book E-commerce",
+    id: "booknest",
+    name: "BookNest",
+    short: "E-commerce for book lovers",
     description:
-      "Welcome to BookNest, an e-commerce website designed specifically for book lovers. This project leverages modern web development technologies to deliver a seamless shopping experience, featuring user-friendly design and essential functionalities for managing a book store.",
+      "An e-commerce site for books featuring Next.js, Socket.IO real-time updates, and multiple payment options. Built with a strong focus on checkout reliability and real-time order updates.",
     features: [
-      "Easily add books to your cart.",
-      "Secure Payment Options (Cash on Delivery, Stripe, SSLCOMMERZ)",
-      "User Authentication with NextAuth",
-      "Real-Time Communication with Socket.IO",
+      "Advanced checkout with Stripe + SSLCOMMERZ",
+      "NextAuth social login",
+      "Realtime order & cart updates with Socket.IO",
+      "Admin/manager panels",
     ],
-    technologies: [
-      <SiNextdotjs key="nextjs" size={24} />,
-      <RiTailwindCssFill key="tailwind" size={24} />,
-      <TbBrandSocketIo key="socketio" size={24} />,
-      <FaDatabase key="database" size={24} />,
-    ],
+    technologies: ["Next.js", "Tailwind", "Socket.IO", "Postgres"],
+    techIcons: [<SiNextdotjs key="next" />, <RiTailwindCssFill key="tail" />, <TbBrandSocketIo key="socket" />, <FaDatabase key="db" />],
     liveLink: "https://booknest-self.vercel.app/",
     githubClientLink: "https://github.com/azaaaaaaaaad/booknest",
     githubServerLink: "https://github.com/monsur28/BookNest-SocketIO-Server",
     image: BookNest,
+    owner: { name: "monsur28", avatar: ownerAvatar, repo: "monsur28/BookNest", stars: "—", forks: "—" },
   },
   {
-    name: "Medical Camp || Camp Management",
+    id: "medcamp",
+    name: "Medical Camp",
+    short: "Camp management platform",
     description:
-      "This project aims to provide a platform for organizing and managing medical camps, facilitating healthcare services, and promoting community health awareness.",
-    features: [
-      "Camp Management",
-      "Participant & Organizer Registration",
-      "Database Management",
-    ],
-    technologies: [
-      <FaHtml5 key="html5" size={24} />,
-      <FaCss3Alt key="css3" size={24} />,
-      <FaReact key="react" size={24} />,
-      <IoLogoFirebase key="firebase" size={24} />,
-      <FaDatabase key="database" size={24} />,
-    ],
+      "Organize medical camps, registrations, and participant tracking with dashboards and organizer controls. Built with React and Firebase for fast iteration.",
+    features: ["Participant registration", "Organizer panel", "Data dashboards"],
+    technologies: ["React", "Firebase"],
+    techIcons: [<FaHtml5 key="html5" />, <FaCss3Alt key="css3" />, <FaReact key="react" />, <IoLogoFirebase key="firebase" />],
     liveLink: "https://medcamp-525a3.web.app/",
     githubClientLink: "https://github.com/monsur28/medical-camp-client",
     githubServerLink: "https://github.com/monsur28/medical-camp-server",
     image: madcamp,
+    owner: { name: "monsur28", avatar: ownerAvatar, repo: "monsur28/medical-camp", stars: "—", forks: "—" },
   },
   {
-    name: "Volunteer Management",
+    id: "devtoolkit",
+    name: "DevToolkit",
+    short: "22 developer utilities in a single app",
     description:
-      "The Volunteer Management Website is designed to streamline the process of organizing and managing volunteer activities.",
-    features: [
-      "Activity Management",
-      "Volunteer & Organizer Registration",
-      "Database Management",
-    ],
-    technologies: [
-      <FaHtml5 key="html5" size={24} />,
-      <FaCss3Alt key="css3" size={24} />,
-      <FaReact key="react" size={24} />,
-      <FaDatabase key="database" size={24} />,
-    ],
+      "DevToolkit is a suite of 22 developer utilities — formatters, converters, generators and testers — built with Next.js 14, shadcn/ui, and Tailwind. Lightweight, fast and practical.",
+    features: ["JSON & code formatters", "curl → fetch/axios converter", "Cron & regex helpers"],
+    technologies: ["Next.js", "shadcn/ui", "Tailwind", "TypeScript"],
+    techIcons: [<SiNextdotjs key="next" />, <RiTailwindCssFill key="tail" />],
+    liveLink: "https://dev-toolkit-beta.vercel.app/",
+    githubClientLink: "https://github.com/monsur28/DevToolkit",
+    githubServerLink: "https://github.com/monsur28/DevToolkit",
+    image: devToolkitThumb,
+    owner: {
+      name: "Abul Monsur (monsur28)",
+      avatar: ownerAvatar,
+      repo: "monsur28/DevToolkit",
+      description:
+        "A set of utilities for developers: base64, json formatter, curl converter, cron builder, and more. Built with Next.js 14, shadcn/ui and Tailwind CSS.",
+      stars: "—",
+      forks: "—",
+    },
+  },
+  {
+    id: "volunteer",
+    name: "Volunteer Management",
+    short: "Volunteer & activity management",
+    description:
+      "Streamline volunteer activities, registration and management. Includes activity boards, registration flows and basic reporting.",
+    features: ["Activity management", "Volunteer registration"],
+    technologies: ["React", "Firebase"],
+    techIcons: [<FaHtml5 key="html5" />, <FaCss3Alt key="css3" />, <FaReact key="react" />, <FaDatabase key="db" />],
     liveLink: "https://b9a11-volunteer-manageme-a83e2.web.app/",
     githubClientLink: "https://github.com/monsur28/volunteer-management-client",
     githubServerLink: "https://github.com/monsur28/volunteer-management-server",
     image: volunteer,
+    owner: { name: "monsur28", avatar: ownerAvatar, repo: "monsur28/volunteer-management", stars: "—", forks: "—" },
   },
   {
-    name: "Creative Art and Craft Agency Website",
+    id: "art",
+    name: "Creative Art & Craft",
+    short: "Artisan e-commerce showcase",
     description:
-      "Creative Art and Craft agency is a refined online platform dedicated to showcasing exquisite artisanal creations, offering a meticulously curated selection of high-end art and craft pieces.",
-    features: [
-      "Single Page Application",
-      "Protected Routes",
-      "Secure Authentication",
-    ],
-    technologies: [
-      <FaHtml5 key="html5" size={24} />,
-      <FaCss3Alt key="css3" size={24} />,
-      <FaReact key="react" size={24} />,
-      <IoLogoFirebase key="firebase" size={24} />,
-    ],
+      "High-end art & craft storefront with protected routes, secure auth and admin tooling for catalog management.",
+    features: ["Protected routes", "Secure auth", "Admin tools"],
+    technologies: ["React", "Firebase"],
+    techIcons: [<FaHtml5 key="html5" />, <FaCss3Alt key="css3" />, <FaReact key="react" />, <IoLogoFirebase key="firebase" />],
     liveLink: "https://b9a9-art-craft-store.web.app/",
     githubClientLink: "https://github.com/monsur28/art-craft--store-client",
     githubServerLink: "https://github.com/monsur28/art-craft--store-server",
     image: art,
+    owner: { name: "monsur28", avatar: ownerAvatar, repo: "monsur28/art-craft--store", stars: "—", forks: "—" },
   },
 ];
 
-const Projects = () => {
-  const [expandedIndex, setExpandedIndex] = useState(null);
+export default function Projects() {
+  const [selected, setSelected] = useState(null);
 
-  const toggleDescription = (index) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
-  };
+  const openModal = (p) => setSelected(p);
+  const closeModal = () => setSelected(null);
 
   return (
-    <div className="container mx-auto my-16 px-5">
-      <h2 className="text-4xl font-bold text-center mb-12">Projects</h2>
-      <hr className="border-gray-300 my-6" />
+    <section id="projects" className="w-full max-w-6xl mx-auto px-5 py-12">
+      <div className="mb-8 text-center">
+        <h2 className="text-4xl font-extrabold">Projects & Showcase</h2>
+        <p className="mt-2 text-gray-600 dark:text-gray-300">
+          Selected projects I built or contributed to — click any card for details.
+        </p>
+      </div>
 
-      <Swiper
-        spaceBetween={30}
-        slidesPerView={1}
-        autoplay={{ delay: 3000 }}
-        loop={true}
-        breakpoints={{
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        }}
-      >
-        {projects.map((project, index) => (
-          <SwiperSlide key={index}>
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 ease-in-out relative flex flex-col min-h-full">
-              <div className="h-48 relative">
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  className="w-full h-full object-cover transition-transform duration-300"
-                />
-              </div>
-              <div className="p-6 flex flex-col h-full">
-                <h3 className="text-2xl font-semibold mb-2">{project.name}</h3>
-                <p className="text-gray-700 text-sm flex-grow">
-                  {expandedIndex === index
-                    ? project.description
-                    : project.description.slice(0, 150) + "..."}
-                </p>
-                <button
-                  onClick={() => toggleDescription(index)}
-                  className="text-blue-600 text-sm mt-2"
-                >
-                  {expandedIndex === index ? "See Less" : "See More"}
-                </button>
-                <div className="mt-4 flex-grow">
-                  <div className="flex space-x-4 mb-4">
-                    {project.technologies.map((tech, index) => (
-                      <div key={index} className="text-gray-600">
-                        {tech}
-                      </div>
-                    ))}
-                  </div>
-                  <ul className="list-disc list-inside text-gray-700">
-                    {project.features.map((feature, index) => (
-                      <li key={index}>{feature}</li>
-                    ))}
-                  </ul>
+      {/* Projects grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((project, idx) => (
+          <motion.article
+            key={project.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.06 }}
+            whileHover={{ scale: 1.02 }}
+            className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg overflow-hidden flex flex-col border border-gray-100 dark:border-slate-800"
+          >
+            {/* Image header */}
+            <div className="relative h-48 md:h-52 lg:h-44">
+              <img src={project.image} alt={project.name} className="w-full h-full object-cover" />
+              {/* owner chip */}
+              <div className="absolute left-4 top-4 flex items-center gap-3 bg-white/85 dark:bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm border border-gray-100">
+                <img src={project.owner.avatar} alt={project.owner.name} className="w-8 h-8 rounded-full object-cover" />
+                <div className="text-xs">
+                  <div className="font-medium leading-none">{project.owner.name}</div>
+                  <div className="text-[10px] text-gray-500">{project.owner.repo}</div>
                 </div>
-                <div className="flex justify-between items-center mt-4">
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-blue-600 hover:text-blue-800"
+              </div>
+              {/* tech badges top-right */}
+              <div className="absolute right-4 top-4 hidden sm:flex gap-2">
+                {project.techIcons.slice(0, 3).map((icon, i) => (
+                  <span key={i} className="p-2 bg-white/80 dark:bg-black/30 rounded-md border border-gray-100 dark:border-slate-700">
+                    {icon}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* body */}
+            <div className="p-5 flex-1 flex flex-col">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{project.name}</h3>
+                  <p className="text-sm text-gray-500 mt-1">{project.short}</p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => openModal(project)}
+                    className="text-sm px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 transition"
+                    aria-label={`Details for ${project.name}`}
                   >
-                    <FaExternalLinkAlt className="mr-2" />
-                    Live Demo
+                    Details
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2 items-center">
+                {project.technologies.map((t) => (
+                  <span key={t} className="text-xs px-2 py-1 rounded-full bg-gradient-to-r from-pink-50 to-indigo-50 text-gray-800 dark:bg-slate-800 dark:text-slate-200 border border-gray-100">
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              <p className="mt-4 text-sm text-gray-700 dark:text-gray-300 line-clamp-3 flex-grow">{project.description}</p>
+
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800">
+                    <FaExternalLinkAlt /> Live
                   </a>
-                  <div className="flex space-x-4">
-                    <a
-                      href={project.githubClientLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-gray-600 hover:text-gray-800"
-                    >
-                      <FaGithub className="mr-2" />
-                      Client Code
-                    </a>
-                    <a
-                      href={project.githubServerLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-gray-600 hover:text-gray-800"
-                    >
-                      <FaGithub className="mr-2" />
-                      Server Code
-                    </a>
-                  </div>
+
+                  <a href={project.githubClientLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900">
+                    <FaGithub /> Code
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-yellow-50 border border-yellow-100">
+                    <FaStar className="text-yellow-600" /> {project.owner.stars ?? "—"}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-gray-50 border border-gray-100">
+                    <FaCodeBranch /> {project.owner.forks ?? "—"}
+                  </span>
                 </div>
               </div>
             </div>
-          </SwiperSlide>
+          </motion.article>
         ))}
-      </Swiper>
-    </div>
-  );
-};
+      </div>
 
-export default Projects;
+      {/* Modal */}
+      {selected && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+          {/* backdrop */}
+          <div className="absolute inset-0 bg-black/50" onClick={closeModal} />
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="relative z-10 max-w-4xl w-full bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden"
+          >
+            <div className="grid md:grid-cols-3 gap-6 p-6 md:p-8">
+              <div className="md:col-span-2">
+                <div className="flex items-start gap-4">
+                  <img src={selected.image} alt={selected.name} className="w-28 h-28 object-cover rounded-lg" />
+                  <div>
+                    <h3 className="text-2xl font-bold">{selected.name}</h3>
+                    <p className="mt-1 text-gray-600 dark:text-gray-300">{selected.owner.description ?? selected.description}</p>
+                    <div className="mt-3 flex gap-2 flex-wrap">
+                      {selected.technologies.map((t, i) => (
+                        <span key={i} className="px-2 py-1 text-xs rounded-full bg-indigo-50 border">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <h4 className="font-semibold">Features</h4>
+                  <ul className="list-disc list-inside mt-3 text-gray-700 dark:text-gray-300">
+                    {selected.features.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 flex gap-3 flex-wrap">
+                  <a href={selected.liveLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-500 text-white">
+                    Live Demo
+                  </a>
+                  <a href={selected.githubClientLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border">
+                    Client Repo
+                  </a>
+                  <a href={selected.githubServerLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border">
+                    Server Repo
+                  </a>
+                </div>
+              </div>
+
+              <aside className="md:col-span-1">
+                <div className="bg-gray-50 dark:bg-slate-800 p-4 rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <img src={selected.owner.avatar} alt={selected.owner.name} className="w-12 h-12 rounded-full object-cover" />
+                    <div>
+                      <div className="font-semibold">{selected.owner.name}</div>
+                      <div className="text-xs text-gray-500">{selected.owner.repo}</div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 text-sm text-gray-600 dark:text-gray-300">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-500">Stars</span>
+                      <strong>{selected.owner.stars ?? "—"}</strong>
+                    </div>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="text-xs text-gray-500">Forks</span>
+                      <strong>{selected.owner.forks ?? "—"}</strong>
+                    </div>
+
+                    <div className="mt-4">
+                      <a href={`https://github.com/${selected.owner.repo}`} target="_blank" rel="noopener noreferrer" className="text-sm inline-flex items-center gap-2 text-gray-700 dark:text-gray-200">
+                        <FaGithub /> Open repository
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <button onClick={closeModal} className="mt-4 w-full px-4 py-2 rounded-md bg-red-50 text-red-600">
+                  Close
+                </button>
+              </aside>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* reduced motion support */}
+      <style>{`
+        @media (prefers-reduced-motion: reduce) {
+          * { animation: none !important; transition: none !important }
+        }
+      `}</style>
+    </section>
+  );
+}

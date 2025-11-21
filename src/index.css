@@ -16,3 +16,71 @@
   0% { transform: translateY(0); }
   100% { transform: translateY(-100%); }
 }
+
+@keyframes neonGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px #ff4d4d, 0 0 10px #ff4d4d, 0 0 15px #ff4d4d;
+  }
+  25% {
+    box-shadow: 0 0 5px #4dff4d, 0 0 10px #4dff4d, 0 0 15px #4dff4d;
+  }
+  50% {
+    box-shadow: 0 0 5px #4d4dff, 0 0 10px #4d4dff, 0 0 15px #4d4dff;
+  }
+  75% {
+    box-shadow: 0 0 5px #ff4dff, 0 0 10px #ff4dff, 0 0 15px #ff4dff;
+  }
+}
+
+.neon-button {
+  animation: neonGlow 2s infinite alternate;
+  border-radius: 0.5rem;
+}
+
+/* index.css (append or paste into the file you already import) */
+
+/* Neon animation for CV button */
+@keyframes neonGlow {
+  0%, 100% {
+    box-shadow: 0 0 6px #34d399, 0 0 14px rgba(52,211,153,0.25), 0 0 24px rgba(52,211,153,0.12);
+  }
+  25% {
+    box-shadow: 0 0 6px #60a5fa, 0 0 16px rgba(96,165,250,0.25), 0 0 28px rgba(96,165,250,0.12);
+  }
+  50% {
+    box-shadow: 0 0 6px #f472b6, 0 0 16px rgba(244,114,182,0.18), 0 0 28px rgba(244,114,182,0.08);
+  }
+  75% {
+    box-shadow: 0 0 6px #f97316, 0 0 16px rgba(249,115,22,0.18), 0 0 28px rgba(249,115,22,0.08);
+  }
+}
+
+.neon-button {
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+  color: white;
+  border-radius: 0.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  animation: neonGlow 2.5s infinite alternate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 6px 18px rgba(16,185,129,0.12);
+}
+
+/* Slightly reduce neon intensity in dark theme (if using DaisyUI data-theme) */
+[data-theme="dark"] .neon-button {
+  opacity: 0.95;
+}
+
+/* Ensure SVG icon in CV button remains visible */
+a[aria-label="Download CV"] svg {
+  stroke: white;
+}
+
+/* Optional small visual helper for the card shadow on light mode */
+@media (prefers-color-scheme: light) {
+  .shadow-lg {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+}
